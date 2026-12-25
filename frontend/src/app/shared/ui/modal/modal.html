@@ -1,0 +1,5 @@
+<dialog #dialog (close)="closed.emit()">
+  <h2>{{ heading() }}</h2>
+  <ng-content />
+  <button type="button" (click)="dialog.close()">Close</button>
+</dialog>

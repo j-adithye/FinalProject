@@ -1,0 +1,34 @@
+@if (loading()) {
+  <p>Loading…</p>
+} @else if (error()) {
+  <p class="error" role="alert">{{ error() }}</p>
+} @else if (rows().length === 0) {
+  <p>{{ emptyText() }}</p>
+} @else {
+  <table>
+    <thead>
+      <tr>
+        @for (col of columns(); track col.key) {
+          <th>{{ col.label }}</th>
+        }
+        @if (actions()) {
+          <th>Actions</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track $index) {
+        <tr>
+          @for (col of columns(); track col.key) {
+            <td>{{ row[col.key] }}</td>
+          }
+          @if (actions(); as tpl) {
+            <td>
+              <ng-container *ngTemplateOutlet="tpl; context: { $implicit: row }" />
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+}
