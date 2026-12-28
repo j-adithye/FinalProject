@@ -1,4 +1,26 @@
-import { Service } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { inject, Service, signal } from '@angular/core';
+import { tap } from 'rxjs';
+import { LoginResponse } from '../models/login.type';
+import { API_URL } from '../env/apiurl';
 
 @Service()
-export class Auth {}
+export class Auth {
+  private http = inject(HttpClient);
+  user = signal<LoginResponse | null>(JSON.parse(localStorage.getItem('user') ?? 'null'));
+
+  login(username: string, password: string) {
+    return this.http.post<LoginResponse>(`${API_URL}/login/`, { username, password }).pipe(
+      tap((res) => {
+        this.user.set(res);
+        localStorage.setItem('user', JSON.stringify(res));
+        console.log(res);
+      }),
+    );
+  }
+
+  logout() {
+    this.user.set(null);
+    localStorage.removeItem('user');
+  }
+}

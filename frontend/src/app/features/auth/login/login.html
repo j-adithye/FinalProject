@@ -1,0 +1,10 @@
+<app-card heading="Login">
+  <form (submit)="onSubmit($event)">
+    <app-input label="Username" [(value)]="username" />
+    <app-input label="Password" type="password" [(value)]="password" />
+    @if (error()) {
+      <p role="alert">{{ error() }}</p>
+    }
+    <app-button type="submit" [disabled]="loading()">Log in</app-button>
+  </form>
+</app-card>

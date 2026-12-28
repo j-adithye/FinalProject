@@ -1,0 +1,8 @@
+<nav>
+  <strong>Clinic</strong>
+  <div>
+    <span>{{ auth.user()?.username }} ({{ auth.user()?.role }})</span>
+    <app-button variant="secondary" (click)="logout()">Log out</app-button>
+  </div>
+</nav>
+<router-outlet />
