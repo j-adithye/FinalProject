@@ -1,0 +1,61 @@
+<app-page heading="Pharmacy">
+  <app-button actions (click)="open('add')">Add medicine</app-button>
+
+  <div class="bar">
+    <app-button [variant]="tab() === 'issue' ? 'primary' : 'secondary'" (click)="show('issue')">Issue medicine</app-button>
+    <app-button [variant]="tab() === 'medicines' ? 'primary' : 'secondary'" (click)="show('medicines')">Medicines</app-button>
+  </div>
+
+  @if (message()) { <p role="status">{{ message() }}</p> }
+
+  @if (tab() === 'issue') {
+    <app-card heading="Prescriptions">
+      <div class="bar">
+        <app-button [variant]="status() === 'PENDING' ? 'primary' : 'secondary'" (click)="setStatus('PENDING')">Pending</app-button>
+        <app-button [variant]="status() === 'ISSUED' ? 'primary' : 'secondary'" (click)="setStatus('ISSUED')">Issued</app-button>
+      </div>
+      <app-table [columns]="lineColumns" [rows]="lines()" [loading]="loading()" [error]="error()">
+        <ng-template let-row>
+          @if (row.status === 'PENDING') { <app-button (click)="issue(row)">Issue</app-button> }
+        </ng-template>
+      </app-table>
+    </app-card>
+  } @else {
+    <app-card heading="Medicines">
+      <div class="bar">
+        <app-input label="Search name or code" [(value)]="search" />
+        <app-button (click)="load()">Search</app-button>
+        <app-button variant="secondary" (click)="toggleInactive()">{{ inactive() ? 'Hide disabled' : 'Show disabled' }}</app-button>
+      </div>
+      <app-table [columns]="medicineColumns" [rows]="medicines()" [loading]="loading()" [error]="error()">
+        <ng-template let-row>
+          @if (row.is_active) {
+            <app-button variant="secondary" (click)="open('stock', row)">Add stock</app-button>
+            <app-button variant="danger" (click)="open('disable', row)">Disable</app-button>
+          }
+        </ng-template>
+      </app-table>
+    </app-card>
+  }
+
+  <app-modal heading="New medicine" [open]="modal() === 'add'" (closed)="modal.set(null)">
+    <app-input label="Name" [value]="form().name" (valueChange)="setField('name', $event)" />
+    <app-input label="Generic name" [value]="form().generic_name" (valueChange)="setField('generic_name', $event)" />
+    <app-input label="Company" [value]="form().company_name" (valueChange)="setField('company_name', $event)" />
+    <app-input label="Unit price" type="number" [value]="form().unit_price" (valueChange)="setField('unit_price', $event)" />
+    @if (formError()) { <p class="error">{{ formError() }}</p> }
+    <app-button (click)="add()">Save</app-button>
+  </app-modal>
+
+  <app-modal heading="Add stock" [open]="modal() === 'stock'" (closed)="modal.set(null)">
+    <app-input [label]="'Quantity of ' + selected()?.name" type="number" [(value)]="quantity" />
+    @if (formError()) { <p class="error">{{ formError() }}</p> }
+    <app-button (click)="addStock()">Add stock</app-button>
+  </app-modal>
+
+  <app-modal heading="Disable medicine" [open]="modal() === 'disable'" (closed)="modal.set(null)">
+    <p>Disable {{ selected()?.name }}?</p>
+    @if (formError()) { <p class="error">{{ formError() }}</p> }
+    <app-button variant="danger" (click)="disable()">Disable</app-button>
+  </app-modal>
+</app-page>
