@@ -1,0 +1,4 @@
+/* Makes the component fill its parent block instead of shrinking. */
+:host {
+  display: block;
+}
