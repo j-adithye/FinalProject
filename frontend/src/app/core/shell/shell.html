@@ -1,6 +1,10 @@
 <nav>
   <strong>Clinic</strong>
   <div>
+    @if (auth.user()?.role === 'Admin') {
+      <a routerLink="/admin/staff">Staff</a>
+      <a routerLink="/admin/doctors">Doctors</a>
+    }
     <span>{{ auth.user()?.username }} ({{ auth.user()?.role }})</span>
     <app-button variant="secondary" (click)="logout()">Log out</app-button>
   </div>

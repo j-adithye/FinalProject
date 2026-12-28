@@ -19,6 +19,20 @@ export const routes: Routes = [
           import('./features/admin/admin-home/admin-home').then((m) => m.AdminHome),
       },
       { path: '', redirectTo: '/login', pathMatch: 'full' },
+      {
+        path: 'admin/staff',
+        canActivate: [authGuard],
+        data: { role: 'Admin' },
+        loadComponent: () =>
+          import('./features/admin/staff-list/staff-list').then((m) => m.StaffList),
+      },
+      {
+        path: 'admin/doctors',
+        canActivate: [authGuard],
+        data: { role: 'Admin' },
+        loadComponent: () =>
+          import('./features/admin/doctor-list/doctor-list').then((m) => m.DoctorList),
+      },
     ],
   },
 ];
