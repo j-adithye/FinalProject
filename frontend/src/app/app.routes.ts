@@ -61,6 +61,27 @@ export const routes: Routes = [
           },
         ],
       },
+      {
+        path: 'pharmacist',
+        canActivate: [authGuard],
+        data: { role: 'Pharmacist' },
+        loadComponent: () => import('./features/pharmacist/pharmacist').then((m) => m.Pharmacist),
+      },
+      {
+        path: 'receptionist',
+        canActivate: [authGuard],
+        data: { role: 'Receptionist' },
+        loadComponent: () =>
+          import('./features/receptionist/receptionist-home/receptionist-home').then(
+            (m) => m.ReceptionistHome,
+          ),
+      },
+      {
+        path: 'lab',
+        canActivate: [authGuard],
+        data: { role: 'LabTechnician' },
+        loadComponent: () => import('./features/lab/lab-home/lab-home').then((m) => m.LabHome),
+      },
     ],
   },
 ];
