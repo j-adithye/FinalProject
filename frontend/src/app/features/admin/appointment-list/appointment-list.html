@@ -1,0 +1,9 @@
+<app-page heading="Today's appointments">
+  <app-table
+    [columns]="columns"
+    [rows]="rows()"
+    [loading]="loading()"
+    [error]="error()"
+    emptyText="No appointments today."
+  />
+</app-page>

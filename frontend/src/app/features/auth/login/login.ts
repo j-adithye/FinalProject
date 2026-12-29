@@ -28,11 +28,10 @@ export class Login {
     this.auth.login(this.username(), this.password()).subscribe({
       next: (res) => {
         this.loading.set(false);
-        if (res.role === 'Admin') {
-          this.router.navigateByUrl('/admin');
-        } else {
-          this.error.set(`No page set up for role: ${res.role}`);
-        }
+        const home: Record<string, string> = { Admin: '/admin/staff', Doctor: '/doctor' };
+        const url = home[res.role];
+        if (url) this.router.navigateByUrl(url);
+        else this.error.set(`No page set up for role: ${res.role}`);
       },
       error: (err) => {
         this.loading.set(false);

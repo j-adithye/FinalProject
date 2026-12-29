@@ -1,17 +1,26 @@
 import { Component, inject } from '@angular/core';
-import { Router, RouterOutlet } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Button } from '../../shared/ui/button/button';
 import { Auth } from '../auth';
 
 @Component({
   selector: 'app-shell',
-  imports: [RouterOutlet, Button],
+  imports: [RouterOutlet, Button, RouterLink, RouterLinkActive],
   templateUrl: './shell.html',
   styleUrl: './shell.scss',
 })
 export class Shell {
   auth = inject(Auth);
   private router = inject(Router);
+
+  links: Record<string, { path: string; label: string }[]> = {
+    Admin: [
+      { path: '/admin/staff', label: 'Staff' },
+      { path: '/admin/doctors', label: 'Doctors' },
+      { path: '/admin/appointments', label: 'Appointments' },
+    ],
+    Doctor: [{ path: '/doctor', label: "Today's appointments" }],
+  };
 
   logout() {
     this.auth.logout();

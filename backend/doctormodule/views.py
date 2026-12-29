@@ -17,7 +17,17 @@ from datetime import datetime
 # Doctor module views handle appointment access, prescription creation,
 # and patient medical history retrieval for the assigned doctor.
 
+from .models import Medicine, Test
 
+
+class CatalogView(APIView):
+    permission_classes = [Roles('Doctor')]
+
+    def get(self, request):
+        return Response({
+            "medicines": list(Medicine.objects.filter(is_active=True).values("id", "name", "strength")),
+            "tests": list(Test.objects.filter(is_active=True).values("id", "test_name")),
+        })
 class AppointmentViewset(viewsets.ModelViewSet):
     """Generic appointment endpoint for admin and doctor access."""
 

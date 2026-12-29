@@ -17,7 +17,7 @@
       </tr>
     </thead>
     <tbody>
-      @for (row of rows(); track $index) {
+      @for (row of shownRows(); track $index) {
         <tr>
           @for (col of columns(); track col.key) {
             <td>{{ row[col.key] }}</td>
@@ -31,4 +31,15 @@
       }
     </tbody>
   </table>
+  @if (totalPages() > 1) {
+    <div class="pager">
+      <app-button variant="secondary" [disabled]="current() === 1" (click)="go(-1)"
+        >Previous</app-button
+      >
+      <span>Page {{ current() }} of {{ totalPages() }}</span>
+      <app-button variant="secondary" [disabled]="current() === totalPages()" (click)="go(1)"
+        >Next</app-button
+      >
+    </div>
+  }
 }
