@@ -6,6 +6,7 @@ from .views import (
     PrescriptionView,
     PatientTestReportsView,
     PatientNotesLogView,
+    CatalogView
 )
 
 # The doctor module exposes a small set of patient-focused endpoints.
@@ -41,6 +42,8 @@ urlpatterns = [
         'patient/<patientid>/log/',
         PatientNotesLogView.as_view(),
         name='doctor-appointments'),
+    
+    path("catalog/", CatalogView.as_view()),
     # Include router-generated paths if any are added later.
     path('', include(router.urls)),
 ]

@@ -1,4 +1,6 @@
-:host { display: inline-block; }
+:host {
+  display: inline-block;
+}
 
 button {
   padding: var(--space-2) var(--space-3);
@@ -8,12 +10,28 @@ button {
   cursor: pointer;
 }
 
-.primary { background: var(--color-primary); color: var(--color-on-primary); }
-.secondary { background: var(--color-surface); color: var(--color-primary); }
+.primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.secondary {
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
 .danger {
   background: var(--color-danger);
   border-color: var(--color-danger);
   color: var(--color-on-primary);
 }
 
-button:disabled { opacity: 0.5; cursor: not-allowed; }
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+:host(.block) {
+  display: block;
+}
+:host(.block) button {
+  width: 100%;
+}

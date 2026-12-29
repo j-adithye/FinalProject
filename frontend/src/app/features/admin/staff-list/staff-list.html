@@ -1,0 +1,98 @@
+<app-page heading="Staff">
+  <app-button actions (click)="add()">Add staff</app-button>
+
+  <app-table [columns]="columns" [rows]="rows()" [loading]="loading()" [error]="loadError()">
+    <ng-template let-row>
+      <app-button variant="secondary" (click)="edit(row)">Edit</app-button>
+      @if (row.username !== auth.user()?.username) {
+        <app-button variant="secondary" (click)="toggle(row)">
+          {{ row.is_active ? 'Deactivate' : 'Activate' }}
+        </app-button>
+      }
+    </ng-template>
+  </app-table>
+
+  <app-modal
+    [heading]="editingId() === null ? 'Add staff' : 'Edit staff'"
+    [open]="showForm()"
+    (closed)="showForm.set(false)"
+  >
+    <form (submit)="save($event)">
+      <app-input
+        label="Full name"
+        [value]="form().full_name"
+        (valueChange)="set('full_name', $event)"
+        [error]="errors().full_name ?? ''"
+      />
+      <app-input
+        label="Username"
+        [value]="form().username"
+        (valueChange)="set('username', $event)"
+        [error]="errors().username ?? ''"
+      />
+      <app-input
+        label="Password"
+        type="password"
+        [value]="form().password"
+        (valueChange)="set('password', $event)"
+        [error]="errors().password ?? ''"
+      />
+      <app-input
+        label="Email"
+        type="email"
+        [value]="form().email"
+        (valueChange)="set('email', $event)"
+        [error]="errors().email ?? ''"
+      />
+      <app-input
+        label="Phone"
+        [value]="form().phone"
+        (valueChange)="set('phone', $event)"
+        [error]="errors().phone ?? ''"
+      />
+      <app-select
+        label="Gender"
+        [options]="genders"
+        [value]="form().gender"
+        (valueChange)="set('gender', $event)"
+        [error]="errors().gender ?? ''"
+      />
+      <app-select
+        label="Role"
+        [options]="roles"
+        [value]="form().roleid"
+        (valueChange)="set('roleid', $event)"
+        [error]="errors().roleid ?? ''"
+      />
+      <app-input
+        label="Date of birth"
+        type="date"
+        [value]="form().dob"
+        (valueChange)="set('dob', $event)"
+        [error]="errors().dob ?? ''"
+      />
+      <app-input
+        label="Date of joining"
+        type="date"
+        [value]="form().doj"
+        (valueChange)="set('doj', $event)"
+        [error]="errors().doj ?? ''"
+      />
+      <app-input
+        label="Salary"
+        type="number"
+        [value]="form().salary"
+        (valueChange)="set('salary', $event)"
+        [error]="errors().salary ?? ''"
+      />
+      <app-input
+        label="Address"
+        [value]="form().address"
+        (valueChange)="set('address', $event)"
+        [error]="errors().address ?? ''"
+      />
+      <p role="alert">{{ errors().detail ?? errors().non_field_errors }}</p>
+      <app-button type="submit" [disabled]="saving()">Save</app-button>
+    </form>
+  </app-modal>
+</app-page>

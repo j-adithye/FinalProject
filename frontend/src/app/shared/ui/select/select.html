@@ -1,0 +1,12 @@
+<label>
+  <span>{{ label() }}</span>
+  <select (change)="onChange($event)">
+    <option value="" disabled [selected]="!value()">Select</option>
+    @for (o of options(); track o.value) {
+      <option [value]="o.value" [selected]="o.value === value()">{{ o.label }}</option>
+    }
+  </select>
+</label>
+@if (error()) {
+  <small role="alert">{{ error() }}</small>
+}
