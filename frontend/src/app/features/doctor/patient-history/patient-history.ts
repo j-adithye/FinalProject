@@ -38,7 +38,7 @@ const day = (d: Date) => d.toLocaleDateString('en-CA'); // YYYY-MM-DD
 
 @Component({
   selector: 'app-patient-history',
-  imports: [RouterLink, Button, Card, Input, Page, Table, RouterLinkActive],
+  imports: [RouterLink, Button, Input, Page, Table, RouterLinkActive],
   templateUrl: './patient-history.html',
 })
 export class PatientHistory {
