@@ -33,6 +33,34 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/admin/doctor-list/doctor-list').then((m) => m.DoctorList),
       },
+      {
+        path: 'admin/appointments',
+        canActivate: [authGuard],
+        data: { role: 'Admin' },
+        loadComponent: () =>
+          import('./features/admin/appointment-list/appointment-list').then(
+            (m) => m.AppointmentList,
+          ),
+      },
+      {
+        path: 'doctor',
+        canActivate: [authGuard],
+        data: { role: 'Doctor' },
+        children: [
+          {
+            path: '',
+            loadComponent: () =>
+              import('./features/doctor/doctor-home/doctor-home').then((m) => m.DoctorHome),
+          },
+          {
+            path: 'patient/:id/:tab',
+            loadComponent: () =>
+              import('./features/doctor/patient-history/patient-history').then(
+                (m) => m.PatientHistory,
+              ),
+          },
+        ],
+      },
     ],
   },
 ];

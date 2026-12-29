@@ -1,12 +1,14 @@
 <nav>
-  <strong>Clinic</strong>
+  <strong style="font-size: 24px">Clinic Management System</strong>
   <div>
-    @if (auth.user()?.role === 'Admin') {
-      <a routerLink="/admin/staff">Staff</a>
-      <a routerLink="/admin/doctors">Doctors</a>
+    @for (link of links[auth.user()?.role ?? '']; track link.path) {
+      <a [routerLink]="link.path" routerLinkActive="active">{{ link.label }}</a>
     }
+  </div>
+  <div>
     <span>{{ auth.user()?.username }} ({{ auth.user()?.role }})</span>
     <app-button variant="secondary" (click)="logout()">Log out</app-button>
   </div>
 </nav>
+
 <router-outlet />

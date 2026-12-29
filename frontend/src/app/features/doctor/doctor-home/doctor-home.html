@@ -1,1 +1,60 @@
-<p>doctor-home works!</p>
+<app-page heading="Today's appointments">
+  <app-table [columns]="columns" [rows]="rows()" [loading]="loading()" [error]="loadError()">
+    <ng-template let-row>
+      <app-button variant="secondary" (click)="open(row)">Prescription</app-button>
+      <app-button variant="secondary" (click)="history(row, 'log')">Log</app-button>
+      <app-button variant="secondary" (click)="history(row, 'tests')">Tests</app-button>
+      <app-button variant="secondary" (click)="history(row, 'medicines')">Medicines</app-button>
+    </ng-template>
+  </app-table>
+
+  <app-modal heading="Prescription" [open]="!!selected()" (closed)="selected.set(null)">
+    <p role="alert">{{ error() }}</p>
+    @if (checking()) {
+      <p>Loading…</p>
+    } @else if (existing(); as p) {
+      <p>Symptoms: {{ p.symptoms }}</p>
+      <p>Diagnosis: {{ p.diagnosis }}</p>
+      <p>Notes: {{ p.notes }}</p>
+      @for (m of p.medicines; track $index) {
+        <p>{{ m.medicine_name }} {{ m.strength }} × {{ m.quantity_alloted }}</p>
+      }
+      @for (t of p.tests; track $index) {
+        <p>Test: {{ t.test_name }}</p>
+      }
+    } @else {
+      <form (submit)="save($event)">
+        <app-input label="Symptoms" [(value)]="symptoms" />
+        <app-input label="Diagnosis" [(value)]="diagnosis" />
+        <app-input label="Notes" [(value)]="notes" />
+
+        @for (m of medicines(); track $index) {
+          <app-select
+            label="Medicine"
+            [options]="medicineOptions()"
+            [value]="m.id"
+            (valueChange)="setMedicine($index, 'id', $event)"
+          />
+          <app-input
+            label="Quantity"
+            type="number"
+            [value]="m.qty"
+            (valueChange)="setMedicine($index, 'qty', $event)"
+          />
+        }
+        <app-button variant="secondary" (click)="addMedicine()">Add medicine</app-button>
+
+        <p>Tests</p>
+        @for (t of catalog().tests; track t.id) {
+          <app-button
+            [variant]="tests().includes(t.id) ? 'primary' : 'secondary'"
+            (click)="toggleTest(t.id)"
+          >
+            {{ t.test_name }}
+          </app-button>
+        }
+        <p><app-button type="submit" [disabled]="saving()">Save prescription</app-button></p>
+      </form>
+    }
+  </app-modal>
+</app-page>

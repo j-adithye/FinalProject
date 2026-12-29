@@ -23,4 +23,9 @@ export class Auth {
     this.user.set(null);
     localStorage.removeItem('user');
   }
+
+  userId(): number {
+    const part = this.user()!.access.split('.')[1];
+    return Number(JSON.parse(atob(part.replace(/-/g, '+').replace(/_/g, '/'))).user_id);
+  }
 }
