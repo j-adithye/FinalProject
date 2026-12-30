@@ -1,0 +1,14 @@
+<!-- Page wrapper with heading. -->
+<app-page heading="Bills">
+  <!-- Card holding the list. -->
+  <app-card heading="All bills">
+    <!-- Table handles loading, empty and error itself. -->
+    <app-table
+      [columns]="columns"
+      [rows]="bills()"
+      [loading]="loading()"
+      [error]="error()"
+      emptyText="No bills yet."
+    />
+  </app-card>
+</app-page>
