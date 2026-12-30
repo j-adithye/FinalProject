@@ -35,7 +35,7 @@ export class Login {
           Receptionist: '/receptionist',
           LabTechnician: '/lab',
         };
-        const url = home[res.role];
+        const url = this.auth.homeUrl();
         if (url) this.router.navigateByUrl(url);
         else this.error.set(`No page set up for role: ${res.role}`);
       },

@@ -1,10 +1,11 @@
-
 import { Routes } from '@angular/router';
 import { authGuard } from './core/auth-guard';
+import { guestGuard } from './core/guest-guard';
 
 export const routes: Routes = [
   {
     path: 'login',
+    canActivate: [guestGuard],
     loadComponent: () => import('./features/auth/login/login').then((m) => m.Login),
   },
   {
@@ -106,5 +107,23 @@ export const routes: Routes = [
         loadComponent: () => import('./features/lab/lab-home/lab-home').then((m) => m.LabHome),
       },
     ],
+  },
+  {
+    path: 'access-denied',
+    loadComponent: () => import('./core/error-page/error-page').then((m) => m.ErrorPage),
+    data: {
+      code: '403',
+      heading: 'Access denied',
+      message: "You don't have permission to view this page.",
+    },
+  },
+  {
+    path: '**',
+    loadComponent: () => import('./core/error-page/error-page').then((m) => m.ErrorPage),
+    data: {
+      code: '404',
+      heading: 'Page not found',
+      message: "The page you're looking for doesn't exist.",
+    },
   },
 ];

@@ -7,8 +7,7 @@ export const authGuard: CanActivateFn = (route) => {
   const router = inject(Router);
   const role = route.data['role'];
 
-  if (!user || (role && user.role !== role)) {
-    return router.parseUrl('/login');
-  }
+  if (!user) return router.parseUrl('/login');
+  if (role && user.role !== role) return router.parseUrl('/access-denied');
   return true;
 };

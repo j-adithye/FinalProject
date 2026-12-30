@@ -28,4 +28,25 @@ export class Auth {
     const part = this.user()!.access.split('.')[1];
     return Number(JSON.parse(atob(part.replace(/-/g, '+').replace(/_/g, '/'))).user_id);
   }
+
+  homeUrl(): string | null {
+    const user = this.user();
+    if (!user) return null;
+
+    const part = user.access.split('.')[1];
+    const { exp } = JSON.parse(atob(part.replace(/-/g, '+').replace(/_/g, '/')));
+    if (exp * 1000 < Date.now()) {
+      this.logout();
+      return null;
+    }
+
+    const home: Record<string, string> = {
+      Admin: '/admin/staff',
+      Doctor: '/doctor',
+      Pharmacist: '/pharmacist',
+      Receptionist: '/receptionist',
+      LabTechnician: '/lab',
+    };
+    return home[user.role] ?? null;
+  }
 }

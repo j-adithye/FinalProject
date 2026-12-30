@@ -138,18 +138,11 @@ class AppointmentViewSet(
     serializer_class = AppointmentSerializer
     permission_classes = [IsAuthenticated, IsReceptionist]
     lookup_value_regex = r"\d+"
+    
+    queryset = Appointment.objects.all().order_by("-appointment_date", "appointment_time")
 
 
-class BillingListView(generics.ListAPIView):
-    """List all generated bills for the receptionist module."""
 
-    queryset = Billing.objects.select_related(
-        "prescription__appointment__patient",
-        "prescription__appointment__doctor"
-    ).order_by("-created_on")
-
-    serializer_class = BillingSerializer
-    permission_classes = [IsAuthenticated, IsReceptionist]
 
     def create(self, request, *args, **kwargs):
         """Handle POST requests to create new appointments via the service layer."""
@@ -250,3 +243,15 @@ class BillingListView(generics.ListAPIView):
 
         serializer = BillingSerializer(bill)
         return Response(serializer.data)
+
+
+class BillingListView(generics.ListAPIView):
+    """List all generated bills for the receptionist module."""
+
+    queryset = Billing.objects.select_related(
+        "prescription__appointment__patient",
+        "prescription__appointment__doctor"
+    ).order_by("-created_on")
+
+    serializer_class = BillingSerializer
+    permission_classes = [IsAuthenticated, IsReceptionist]

@@ -1,38 +1,35 @@
-
 <app-page heading="Laboratory Dashboard">
-
   <section class="dashboard">
-
     @if (successMessage()) {
-      <p class="success-message" role="status">
-        {{ successMessage() }}
-      </p>
+      <p class="success-message" role="status">{{ successMessage() }}</p>
     }
 
     <div class="stats">
       <app-card heading="Total Requests">
         <p class="stat-value">{{ requests().length }}</p>
       </app-card>
-
       <app-card heading="Pending Requests">
-        <p class="stat-value">
-          {{ requests().filter(request => request.status === 'PENDING').length }}
-        </p>
+        <p class="stat-value">{{ count('PENDING') }}</p>
       </app-card>
-
       <app-card heading="Issued Requests">
-        <p class="stat-value">
-          {{ requests().filter(request => request.status === 'ISSUED').length }}
-        </p>
+        <p class="stat-value">{{ count('ISSUED') }}</p>
       </app-card>
-
       <app-card heading="Submitted Results">
         <p class="stat-value">{{ results().length }}</p>
       </app-card>
     </div>
 
-    <app-card heading="Lab Test Requests">
+    <app-card heading="Filter by date">
+      <app-input
+        label="Request date"
+        type="date"
+        [value]="date()"
+        (valueChange)="setDate($event)"
+      />
+      <app-button variant="secondary" (click)="setDate('')">Clear</app-button>
+    </app-card>
 
+    <app-card heading="Lab Test Requests">
       <app-table
         [columns]="requestColumns"
         [rows]="requests()"
@@ -42,58 +39,22 @@
       >
         <ng-template let-request>
           @if (request.status === 'PENDING') {
-            <button
-              type="button"
-              class="issue-button"
-              (click)="issueRequest(request.id)"
-            >
-              Issue Test
-            </button>
+            <app-button (click)="issueRequest(request.id)">Issue Test</app-button>
           } @else if (request.status === 'ISSUED') {
-            <button
-              type="button"
-              class="result-button"
-              (click)="openResultForm(request)"
-            >
-              Enter Result
-            </button>
+            <app-button (click)="openResultForm(request)">Enter Result</app-button>
           } @else {
             <span>{{ request.status }}</span>
           }
         </ng-template>
       </app-table>
-
     </app-card>
 
     @if (selectedRequestId() !== null) {
-      <app-card heading="Submit Lab Result">
-
+      <app-card [heading]="editingId() === null ? 'Submit Lab Result' : 'Edit Lab Result'">
         <form class="result-form" (submit)="$event.preventDefault(); submitResult()">
-
-          <label for="resultValue">Result Value *</label>
-          <input
-            id="resultValue"
-            type="text"
-            [value]="resultValue()"
-            (input)="resultValue.set($any($event.target).value)"
-            required
-          />
-
-          <label for="unit">Unit</label>
-          <input
-            id="unit"
-            type="text"
-            [value]="unit()"
-            (input)="unit.set($any($event.target).value)"
-          />
-
-          <label for="referenceRange">Reference Range</label>
-          <input
-            id="referenceRange"
-            type="text"
-            [value]="referenceRange()"
-            (input)="referenceRange.set($any($event.target).value)"
-          />
+          <app-input label="Result Value *" [(value)]="resultValue" />
+          <app-input label="Unit" [(value)]="unit" />
+          <app-input label="Reference Range" [(value)]="referenceRange" />
 
           <label for="remarks">Remarks</label>
           <textarea
@@ -102,32 +63,17 @@
             (input)="remarks.set($any($event.target).value)"
           ></textarea>
 
-          @if (resultError()) {
-            <p class="error-message" role="alert">
-              {{ resultError() }}
-            </p>
+          @if (formError()) {
+            <p class="error-message" role="alert">{{ formError() }}</p>
           }
 
           <div class="form-actions">
-            <button
-              type="submit"
-              class="issue-button"
-              [disabled]="submittingResult()"
-            >
-              {{ submittingResult() ? 'Submitting...' : 'Submit Result' }}
-            </button>
-
-            <button
-              type="button"
-              class="cancel-button"
-              (click)="closeResultForm()"
-            >
-              Cancel
-            </button>
+            <app-button type="submit" [disabled]="submittingResult()">
+              {{ submittingResult() ? 'Saving...' : 'Save Result' }}
+            </app-button>
+            <app-button variant="secondary" (click)="closeResultForm()">Cancel</app-button>
           </div>
-
         </form>
-
       </app-card>
     }
 
@@ -138,10 +84,11 @@
         [loading]="loadingResults()"
         [error]="resultError()"
         emptyText="No lab results submitted yet."
-      />
+      >
+        <ng-template let-result>
+          <app-button variant="secondary" (click)="editResult(result)">Edit</app-button>
+        </ng-template>
+      </app-table>
     </app-card>
-
   </section>
-
 </app-page>
-
