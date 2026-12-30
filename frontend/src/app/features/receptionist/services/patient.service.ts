@@ -6,6 +6,9 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 // The response types defined in the model file.
 import { Patient, PatientCreateResponse, PatientListResponse } from '../models/patient.model';
+import { API_URL } from '../../../env/apiurl';
+
+const API = `${API_URL}/receptionist`;
 
 // Available app-wide, so any component can inject it.
 @Injectable({ providedIn: 'root' })
@@ -13,7 +16,7 @@ export class PatientService {
   // The HTTP client, injected without a constructor.
   private readonly http = inject(HttpClient);
   // Every route ends in a slash, per the team rules.
-  private readonly url = '/api/receptionist/patients/';
+  private readonly url = `${API}/patients/`;
 
   // GET the patient list, optionally filtered.
   list(search = '', includeInactive = false): Observable<PatientListResponse> {

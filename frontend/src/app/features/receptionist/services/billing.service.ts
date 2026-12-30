@@ -6,14 +6,16 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 // The row type.
 import { Billing, BillingListResponse } from '../models/billing.model';
+import { API_URL } from '../../../env/apiurl';
 
+const API = `${API_URL}/receptionist`;
 // One instance for the whole app.
 @Injectable({ providedIn: 'root' })
 export class BillingService {
   // Injected client.
   private readonly http = inject(HttpClient);
   // Trailing slash required.
-  private readonly url = '/api/receptionist/bills/';
+  private readonly url = `${API}/bills/`;
 
   // GET all bills, newest first (ordering is done by the backend).
   list(): Observable<BillingListResponse> {

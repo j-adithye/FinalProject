@@ -71,10 +71,32 @@ export const routes: Routes = [
         path: 'receptionist',
         canActivate: [authGuard],
         data: { role: 'Receptionist' },
-        loadComponent: () =>
-          import('./features/receptionist/receptionist-home/receptionist-home').then(
-            (m) => m.ReceptionistHome,
-          ),
+        children: [
+          {
+            path: '',
+            loadComponent: () =>
+              import('./features/receptionist/receptionist-home/receptionist-home').then(
+                (m) => m.ReceptionistHome,
+              ),
+          },
+          {
+            path: 'appointments',
+            loadComponent: () =>
+              import('./features/receptionist/pages/appointments/appointments').then(
+                (m) => m.Appointments,
+              ),
+          },
+          {
+            path: 'doctors',
+            loadComponent: () =>
+              import('./features/receptionist/pages/doctors/doctors').then((m) => m.Doctors),
+          },
+          {
+            path: 'bills',
+            loadComponent: () =>
+              import('./features/receptionist/pages/bills/bills').then((m) => m.Bills),
+          },
+        ],
       },
       {
         path: 'lab',

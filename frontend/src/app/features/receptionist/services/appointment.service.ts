@@ -10,14 +10,16 @@ import {
   AppointmentCreateResponse,
   AppointmentListResponse,
 } from '../models/appointment.model';
+import { API_URL } from '../../../env/apiurl';
 
+const API = `${API_URL}/receptionist`;
 // App-wide singleton.
 @Injectable({ providedIn: 'root' })
 export class AppointmentService {
   // Injected HTTP client.
   private readonly http = inject(HttpClient);
   // Trailing slash is required by the team rules.
-  private readonly url = '/api/receptionist/appointments/';
+  private readonly url = `${API}/appointments/`;
 
   // GET the appointment list.
   list(params?: { patient?: number; doctor?: number }): Observable<AppointmentListResponse> {
@@ -37,7 +39,10 @@ export class AppointmentService {
   }
 
   // PATCH an appointment to a new date and time.
-  reschedule(id: number, body: { appointment_date: string; appointment_time: string }): Observable<{ message: string }> {
+  reschedule(
+    id: number,
+    body: { appointment_date: string; appointment_time: string },
+  ): Observable<{ message: string }> {
     // The extra action segment comes from the backend router.
     return this.http.patch<{ message: string }>(`${this.url}${id}/reschedule/`, body);
   }

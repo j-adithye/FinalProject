@@ -1,18 +1,26 @@
 <!-- Shared page wrapper: renders the heading and page layout. -->
 <app-page heading="Patients">
-  <!-- actions puts this button in the page's top-right slot. -->
   <app-button actions (click)="openForm()">Add patient</app-button>
-
-  <!-- Search box; [(value)] is two-way, so typing updates this.search. -->
-  <app-input label="Search by phone or registration number" [(value)]="search" />
-  <!-- Runs load() again, which sends the search term to the API. -->
-  <app-button variant="secondary" (click)="load()">Search</app-button>
-
   <!-- @if renders only when notice() has text (the API's empty-search message). -->
-  @if (notice()) { <p>{{ notice() }}</p> }
+  @if (notice()) {
+    <p>{{ notice() }}</p>
+  }
 
   <!-- Card groups the list in a white box with its own heading. -->
-  <app-card heading="All patients">
+  <app-card>
+    <div class="card-header">
+      <h2>All patients</h2>
+      <form class="search" (submit)="$event.preventDefault(); load()">
+        <input
+          type="search"
+          placeholder="Phone or registration number"
+          aria-label="Search by phone or registration number"
+          [value]="search()"
+          (input)="search.set($any($event.target).value)"
+        />
+        <button type="submit">Search</button>
+      </form>
+    </div>
     <!-- Table draws the list; it shows loading, empty and error itself. -->
     <app-table
       [columns]="columns"
@@ -39,7 +47,9 @@
     <app-input label="Address" [(value)]="address" />
 
     <!-- Shows the backend's validation message after a failed save. -->
-    @if (formError()) { <p>{{ formError() }}</p> }
+    @if (formError()) {
+      <p>{{ formError() }}</p>
+    }
 
     <app-button (click)="save()">Save</app-button>
     <app-button variant="secondary" (click)="showForm.set(false)">Cancel</app-button>
