@@ -98,7 +98,7 @@ class DoctorSerializer(serializers.ModelSerializer):
 
 
 class AppointmentSerializer(serializers.ModelSerializer):
-    """Serializer for booking and returning appointment records."""
+    has_bill = serializers.SerializerMethodField()
 
     class Meta:
         model = Appointment
@@ -110,8 +110,13 @@ class AppointmentSerializer(serializers.ModelSerializer):
             "appointment_time",
             "reason",
             "created_on",
+            "has_bill",
         ]
         read_only_fields = ["id", "created_on"]
+
+    def get_has_bill(self, obj):
+        return Billing.objects.filter(prescription__appointment=obj).exists()
+
 
     def validate_patient(self, value):
         """Ensure the patient exists and is active before scheduling an appointment."""
@@ -150,7 +155,9 @@ class BillingSerializer(serializers.ModelSerializer):
         read_only=True,
         max_digits=8, decimal_places=2
     )
-
+    
+    payment_mode = serializers.CharField(source="payment.mode", read_only=True)
+    
     class Meta:
         model = Billing
         fields = [
@@ -163,4 +170,5 @@ class BillingSerializer(serializers.ModelSerializer):
             "grand_total",
             "created_on",
             "paid_on",
+            "payment_mode"
         ]

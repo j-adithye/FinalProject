@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from rest_framework.response import Response
 
 # Create your views here.
 
@@ -136,5 +137,7 @@ class LabResultViewSet(viewsets.ModelViewSet):
         return queryset.order_by("-created_at")
 
     def perform_create(self, serializer):
-        """Attach the requesting technician to the newly created lab result."""
-        serializer.save(technician=self.request.user)
+        result = serializer.save(technician=self.request.user)
+        test_line = result.prescription_test
+        test_line.status = "COMPLETED"
+        test_line.save(update_fields=["status"])

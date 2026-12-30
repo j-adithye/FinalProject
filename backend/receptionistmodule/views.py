@@ -4,6 +4,7 @@ from rest_framework.decorators import action
 from rest_framework.exceptions import ValidationError
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
+from rest_framework.views import APIView
 
 from adminmodule.models import Patient, Appointment, DoctorDetails, Billing
 from . import services
@@ -250,8 +251,20 @@ class BillingListView(generics.ListAPIView):
 
     queryset = Billing.objects.select_related(
         "prescription__appointment__patient",
-        "prescription__appointment__doctor"
+        "prescription__appointment__doctor",
+        "payment"
     ).order_by("-created_on")
 
     serializer_class = BillingSerializer
     permission_classes = [IsAuthenticated, IsReceptionist]
+    
+class PayBillView(APIView):
+    permission_classes = [IsAuthenticated, IsReceptionist]
+
+    def post(self, request, pk):
+        services.pay_bill(
+            request.user, pk,
+            mode=request.data.get("mode", ""),
+            reference_no=str(request.data.get("reference_no", "")).strip(),
+        )
+        return Response({"detail": "Payment recorded."}, status=status.HTTP_201_CREATED)

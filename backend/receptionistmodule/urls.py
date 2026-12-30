@@ -1,6 +1,6 @@
 from django.urls import path, include              # path = one rule, include = bring in other rules
 from rest_framework.routers import DefaultRouter   # builds URLs automatically from a ViewSet
-from .views import PatientViewSet, DoctorViewSet, AppointmentViewSet,BillingListView # Imports the patient, doctor, and appointment APIs.                # our view class (. means "this same folder")
+from .views import PatientViewSet, DoctorViewSet, AppointmentViewSet,BillingListView,PayBillView # Imports the patient, doctor, and appointment APIs.                # our view class (. means "this same folder")
 
 router = DefaultRouter()                           # create an empty router
 
@@ -15,4 +15,5 @@ router.register("appointments", AppointmentViewSet, basename="appointment")
 urlpatterns = [
     path("", include(router.urls)), 
     path("bills/", BillingListView.as_view(), name="billing-list"),# add all the URLs the router created
+    path("bills/<int:pk>/pay/", PayBillView.as_view(), name="bill-pay"),
 ]

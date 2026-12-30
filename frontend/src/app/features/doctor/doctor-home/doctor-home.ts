@@ -114,9 +114,9 @@ export class DoctorHome {
         .map((m) => ({
           medicine_id: Number(m.id),
           quantity_alloted: Number(m.qty),
-          status: 'Pending',
+          status: 'PENDING',
         })),
-      tests: this.tests().map((id) => ({ test_id: id, quantity_alloted: 1, status: 'Pending' })),
+      tests: this.tests().map((id) => ({ test_id: id, quantity_alloted: 1, status: 'PENDING' })),
     };
     this.api.prescribe(this.selected()!.id, data).subscribe({
       next: (p) => {

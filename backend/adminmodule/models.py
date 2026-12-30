@@ -224,6 +224,15 @@ class Billing(models.Model):
     created_on = models.DateTimeField(auto_now_add=True)
     paid_on = models.DateTimeField(null=True, blank=True)
 
+class Payment(models.Model):
+    MODES = [("CASH", "Cash"), ("CARD", "Card"), ("UPI", "UPI")]
+
+    billing = models.OneToOneField(Billing, on_delete=models.PROTECT, related_name="payment")
+    mode = models.CharField(max_length=10, choices=MODES)
+    reference_no = models.CharField(max_length=40, blank=True)
+    amount = models.DecimalField(max_digits=10, decimal_places=2)
+    received_by = models.ForeignKey(Staff, on_delete=models.PROTECT, related_name="payments_received")
+    paid_at = models.DateTimeField(auto_now_add=True)
 
 class Fee(models.Model):
     """System configuration row for tax and related billing settings."""

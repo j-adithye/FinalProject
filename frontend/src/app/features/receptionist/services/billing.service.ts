@@ -16,7 +16,9 @@ export class BillingService {
   private readonly http = inject(HttpClient);
   // Trailing slash required.
   private readonly url = `${API}/bills/`;
-
+  pay(id: number, data: { mode: string; reference_no: string }) {
+    return this.http.post(`${this.url}${id}/pay/`, data);
+  }
   // GET all bills, newest first (ordering is done by the backend).
   list(): Observable<BillingListResponse> {
     // The interceptor supplies the auth header.

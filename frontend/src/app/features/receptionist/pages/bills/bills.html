@@ -1,14 +1,31 @@
-<!-- Page wrapper with heading. -->
 <app-page heading="Bills">
-  <!-- Card holding the list. -->
   <app-card heading="All bills">
-    <!-- Table handles loading, empty and error itself. -->
     <app-table
       [columns]="columns"
       [rows]="bills()"
       [loading]="loading()"
       [error]="error()"
       emptyText="No bills yet."
-    />
+    >
+      <ng-template let-row>
+        @if (row.paid_on) {
+          <app-button variant="secondary" [disabled]="true">Paid</app-button>
+        } @else {
+          <app-button (click)="open(row)">Pay</app-button>
+        }
+      </ng-template>
+    </app-table>
   </app-card>
+
+  <app-modal heading="Record payment" [open]="!!selected()" (closed)="selected.set(null)">
+    <p>{{ selected()?.patient_name }}: ₹{{ selected()?.grand_total }}</p>
+    <app-select label="Mode of payment" [options]="modes" [(value)]="mode" />
+    @if (mode() && mode() !== 'CASH') {
+      <app-input label="Transaction reference" [(value)]="reference" />
+    }
+    @if (formError()) {
+      <p role="alert">{{ formError() }}</p>
+    }
+    <app-button [disabled]="saving()" (click)="pay()">Confirm payment</app-button>
+  </app-modal>
 </app-page>

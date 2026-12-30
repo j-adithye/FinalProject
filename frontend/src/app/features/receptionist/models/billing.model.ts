@@ -18,6 +18,8 @@ export interface Billing {
   created_on: string;
   // Null until the bill is paid, read-only here.
   paid_on: string | null;
+
+  payment_mode: string | null;
 }
 
 // Shape of GET /api/receptionist/bills/ (plain list, no wrapper).

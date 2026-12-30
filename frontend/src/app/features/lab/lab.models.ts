@@ -1,4 +1,3 @@
-
 export interface LabRequest {
   id: number;
   prescription: number;
@@ -13,6 +12,7 @@ export interface LabRequest {
 
 export interface LabResult {
   id: number;
+  patient_name: string;
   prescription_test: number;
   test_name: string;
   technician: number;

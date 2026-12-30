@@ -42,6 +42,7 @@ export class LabHome {
   ];
 
   resultColumns: Column<LabResult>[] = [
+    { key: 'patient_name', label: 'Patient' },
     { key: 'test_name', label: 'Test' },
     { key: 'result_value', label: 'Result' },
     { key: 'unit', label: 'Unit' },

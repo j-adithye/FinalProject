@@ -23,6 +23,7 @@ class LabRequestSerializer(serializers.ModelSerializer):
     class Meta:
         model = PrescriptionTest
         fields = [
+            "id",
             "prescription",
             "test",
             "patient_name",
@@ -53,11 +54,17 @@ class LabResultSerializer(serializers.ModelSerializer):
         source="prescription_test.test.test_name",
         read_only=True
     )
+    patient_name = serializers.CharField(
+        source="prescription_test.prescription.appointment.patient.full_name",
+        read_only=True,
+    )
 
     class Meta:
         model = LabResult
         fields = [
             "id",
+            "patient_name",
+            "prescription_test",
             "test_name",
             "technician",
             "technician_name",

@@ -3,7 +3,7 @@ from django.utils import timezone
 from rest_framework.exceptions import NotFound, PermissionDenied, ValidationError
 from decimal import Decimal, ROUND_HALF_UP
 from adminmodule.models import Billing, Prescription, PrescriptionMedicine, PrescriptionTest, Fee
-from adminmodule.models import ActivityLog, Appointment, Patient, DoctorDetails
+from adminmodule.models import ActivityLog, Appointment, Patient, DoctorDetails, Payment
 
 # Receptionist business rules for registration, appointment booking, and billing.
 # These service functions implement the authorization and validation rules before writes happen.
@@ -201,7 +201,7 @@ def generate_consultation_bill(user, appointment_id):
                 {"detail": "All prescribed medicines must be issued before billing."}
             )
 
-        if any(item.status.strip().upper() != "DONE" for item in tests):
+        if any(item.status.strip().upper() != "ISSUED" for item in tests):
             raise ValidationError(
                 {"detail": "All prescribed tests must be completed before billing."}
             )
@@ -253,3 +253,29 @@ def generate_consultation_bill(user, appointment_id):
         )
 
     return bill
+
+
+def pay_bill(user, bill_id, *, mode, reference_no=""):
+    _require_receptionist(user)
+    if mode not in {"CASH", "CARD", "UPI"}:
+        raise ValidationError({"detail": "Choose a payment mode."})
+    if mode != "CASH" and not reference_no:
+        raise ValidationError({"detail": "Enter the transaction reference."})
+    if len(reference_no) > 40:
+        raise ValidationError({"detail": "Reference is too long."})
+
+    with transaction.atomic():
+        try:
+            bill = Billing.objects.select_for_update().get(pk=bill_id)
+        except Billing.DoesNotExist:
+            raise NotFound("Bill not found.")
+        if bill.paid_on:
+            raise ValidationError({"detail": "This bill is already paid."})
+
+        payment = Payment.objects.create(
+            billing=bill, mode=mode, reference_no=reference_no,
+            amount=bill.grand_total, received_by=user,
+        )
+        bill.paid_on = payment.paid_at
+        bill.save(update_fields=["paid_on"])
+        _log(user, "BILL_PAID", f"bill={bill.pk} mode={mode} amount={bill.grand_total}")

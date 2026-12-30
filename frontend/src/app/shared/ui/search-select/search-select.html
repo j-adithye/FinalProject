@@ -1,0 +1,22 @@
+<label>
+  <span>{{ label() }}</span>
+  <input
+    placeholder="Type to search"
+    autocomplete="off"
+    [value]="open() ? query() : selectedLabel()"
+    (focus)="show()"
+    (click)="open() || show()"
+    (input)="type($event)"
+    (blur)="open.set(false)"
+    (keydown.enter)="enter($event)"
+  />
+</label>
+@if (open()) {
+  <ul>
+    @for (o of matches(); track o.value) {
+      <li (mousedown)="$event.preventDefault(); pick(o.value)">{{ o.label }}</li>
+    } @empty {
+      <li>No matches</li>
+    }
+  </ul>
+}

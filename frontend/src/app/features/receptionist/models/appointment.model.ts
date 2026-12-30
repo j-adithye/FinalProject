@@ -14,6 +14,8 @@ export interface Appointment {
   reason: string;
   // When the appointment was booked, read-only.
   created_on: string;
+
+  has_bill: boolean;
 }
 
 // Shape of GET /api/receptionist/appointments/ (plain list, no wrapper).

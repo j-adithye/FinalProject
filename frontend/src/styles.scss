@@ -19,3 +19,37 @@ body {
     url('/bg.jpg') center / cover fixed,
     var(--color-bg);
 }
+
+app-button + app-button,
+app-button + button {
+  margin-inline-start: var(--space-2);
+}
+
+input[type='date'],
+input[type='time'] {
+  width: 100%;
+  min-height: 40px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  accent-color: var(--color-primary);
+}
+
+input[type='date']:focus,
+input[type='time']:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  padding: var(--space-1);
+  border-radius: var(--radius);
+}
+
+input::-webkit-calendar-picker-indicator:hover {
+  background: var(--color-border);
+}

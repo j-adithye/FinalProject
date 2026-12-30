@@ -4,21 +4,27 @@
   <app-button actions (click)="openForm()">Book appointment</app-button>
 
   <!-- Shows success text, e.g. the new token or bill total. -->
-  @if (notice()) { <p>{{ notice() }}</p> }
+  <app-modal heading="Appointments" [open]="!!notice()" (closed)="notice.set('')">
+    <p role="status">{{ notice() }}</p>
+  </app-modal>
 
   <!-- Card holding the list. -->
   <app-card heading="All appointments">
     <!-- Table draws rows and handles loading, empty and error. -->
     <app-table
       [columns]="columns"
-      [rows]="appointments()"
+      [rows]="rows()"
       [loading]="loading()"
       [error]="error()"
       emptyText="No appointments yet."
     >
       <!-- Per-row action: generate the consultation bill. -->
       <ng-template let-row>
-        <app-button variant="secondary" (click)="generateBill(row)">Generate bill</app-button>
+        @if (row.has_bill) {
+          <app-button variant="secondary" [disabled]="true">Bill generated</app-button>
+        } @else {
+          <app-button variant="secondary" (click)="generateBill(row)">Generate bill</app-button>
+        }
       </ng-template>
     </app-table>
   </app-card>
@@ -26,9 +32,8 @@
   <!-- Booking modal. -->
   <app-modal heading="New appointment" [open]="showForm()" (closed)="showForm.set(false)">
     <!-- Patient id, typed as a number string. -->
-    <app-input label="Patient registration number" type="number" [(value)]="patient" />
-    <!-- Doctor id, typed as a number string. -->
-    <app-input label="Doctor ID" type="number" [(value)]="doctor" />
+    <app-search-select label="Patient" [options]="patientOptions()" [(value)]="patient" />
+    <app-search-select label="Doctor" [options]="doctorOptions()" [(value)]="doctor" />
     <!-- Date, browser gives YYYY-MM-DD. -->
     <app-input label="Date" type="date" [(value)]="date" />
     <!-- Time, browser gives HH:MM; must be a 15-minute slot inside working hours. -->
@@ -36,12 +41,10 @@
     <!-- Free-text reason. -->
     <app-input label="Reason" [(value)]="reason" />
 
-    <!-- Valid ids currently available, for reference. -->
-    <p>Patients: @for (p of patients(); track p.id) { {{ p.id }} {{ p.full_name }} }</p>
-    <p>Doctors: @for (d of doctors(); track d.id) { {{ d.id }} {{ d.full_name }} }</p>
-
     <!-- Backend validation message. -->
-    @if (formError()) { <p>{{ formError() }}</p> }
+    @if (formError()) {
+      <p>{{ formError() }}</p>
+    }
 
     <app-button (click)="save()">Save</app-button>
     <app-button variant="secondary" (click)="showForm.set(false)">Cancel</app-button>
