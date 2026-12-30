@@ -52,6 +52,9 @@ export class PharmacistService {
   disable(id: number) {
     return this.http.delete(`${API}/medicines/${id}/`);
   }
+  enable(id: number) {
+    return this.http.post(`${API}/medicines/${id}/enable/`, {});
+  }
   lines(status: string) {
     return this.http
       .get<Line[]>(`${API}/prescription-medicines/`, { params: { status } })

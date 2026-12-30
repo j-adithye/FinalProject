@@ -47,6 +47,12 @@ export class Appointments {
       ...a,
       patient_name: this.patients().find((p) => p.id === a.patient)?.full_name ?? `#${a.patient}`,
       doctor_name: this.doctors().find((d) => d.id === a.doctor)?.full_name ?? `#${a.doctor}`,
+      appointment_date: new Date(a.appointment_date).toLocaleDateString('en-GB', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+      }),
+      appointment_time: a.appointment_time.slice(0, 5),
     })),
   );
 

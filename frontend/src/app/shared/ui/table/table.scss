@@ -1,6 +1,7 @@
 :host {
   display: block;
   overflow-x: auto;
+  min-height: 420px;
 }
 
 table {
@@ -30,4 +31,20 @@ td {
   align-items: center;
   gap: var(--space-3);
   margin-top: var(--space-3);
+}
+
+th {
+  background: var(--color-bg);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+th,
+td {
+  padding: var(--space-2) var(--space-3);
+}
+
+tbody tr:hover {
+  background: color-mix(in srgb, var(--color-primary) 6%, transparent);
 }

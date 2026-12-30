@@ -35,3 +35,19 @@ button:disabled {
 :host(.block) button {
   width: 100%;
 }
+
+:host-context(td) button {
+  padding: var(--space-1) var(--space-2);
+}
+
+button.secondary:disabled {
+  border-color: var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+:host(.logout) button:hover {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  color: var(--color-on-primary);
+}

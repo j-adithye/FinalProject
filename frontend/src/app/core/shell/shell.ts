@@ -20,7 +20,10 @@ export class Shell {
       { path: '/admin/appointments', label: 'Appointments' },
     ],
     Doctor: [{ path: '/doctor', label: "Today's appointments" }],
-    Pharmacist: [{ path: '/pharmacist', label: 'Pharmacy' }],
+    Pharmacist: [
+      { path: '/pharmacist', label: 'Issue medicine' },
+      { path: '/pharmacist/medicines', label: 'Medicines' },
+    ],
     Receptionist: [
       { path: '/receptionist', label: 'Patients' },
       { path: '/receptionist/appointments', label: 'Appointments' },

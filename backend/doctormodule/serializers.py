@@ -8,6 +8,7 @@ from django.db import transaction
 
 class AppointmentSerializer(serializers.ModelSerializer):
     """Serialize appointment data for doctor workflows."""
+    patient_name = serializers.CharField(source="patient.full_name", read_only=True)
 
     class Meta:
         model = Appointment

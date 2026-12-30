@@ -6,6 +6,7 @@ import { API_URL } from '../../env/apiurl';
 export interface Appointment {
   id: number;
   patient: number;
+  patient_name: string;
   appointment_time: string;
   reason: string;
 }

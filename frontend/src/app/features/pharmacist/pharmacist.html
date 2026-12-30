@@ -1,17 +1,6 @@
 <app-page heading="Pharmacy">
   <app-button actions (click)="open('add')">Add medicine</app-button>
 
-  <div class="bar">
-    <app-button [variant]="tab() === 'issue' ? 'primary' : 'secondary'" (click)="show('issue')"
-      >Issue medicine</app-button
-    >
-    <app-button
-      [variant]="tab() === 'medicines' ? 'primary' : 'secondary'"
-      (click)="show('medicines')"
-      >Medicines</app-button
-    >
-  </div>
-
   <app-modal heading="Pharmacy" [open]="!!message()" (closed)="message.set('')">
     <p role="status">{{ message() }}</p>
   </app-modal>
@@ -39,13 +28,24 @@
       </app-table>
     </app-card>
   } @else {
-    <app-card heading="Medicines">
-      <div class="bar">
-        <app-input label="Search name or code" [(value)]="search" />
-        <app-button (click)="load()">Search</app-button>
-        <app-button variant="secondary" (click)="toggleInactive()">{{
-          inactive() ? 'Hide disabled' : 'Show disabled'
-        }}</app-button>
+    <app-card>
+      <div class="card-header">
+        <h2>Medicines</h2>
+        <div class="tools">
+          <form class="search" (submit)="$event.preventDefault(); load()">
+            <input
+              type="search"
+              placeholder="Name or code"
+              aria-label="Search by name or code"
+              [value]="search()"
+              (input)="search.set($any($event.target).value)"
+            />
+            <button type="submit">Search</button>
+          </form>
+          <app-button variant="secondary" (click)="toggleInactive()">
+            {{ inactive() ? 'Hide disabled' : 'Show disabled' }}
+          </app-button>
+        </div>
       </div>
       <app-table
         [columns]="medicineColumns"
@@ -57,6 +57,8 @@
           @if (row.is_active) {
             <app-button variant="secondary" (click)="open('stock', row)">Add stock</app-button>
             <app-button variant="danger" (click)="open('disable', row)">Disable</app-button>
+          } @else {
+            <app-button (click)="enable(row)">Enable</app-button>
           }
         </ng-template>
       </app-table>

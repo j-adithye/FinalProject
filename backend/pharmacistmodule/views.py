@@ -3,7 +3,7 @@ from rest_framework import mixins, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
-
+from django.shortcuts import get_object_or_404
 from adminmodule.models import Medicine, PrescriptionMedicine
 
 from . import services
@@ -57,6 +57,12 @@ class MedicineViewSet(
         medicine = services.add_stock(request.user, pk, body.validated_data["quantity"])
         return Response(MedicineSerializer(medicine).data, status=status.HTTP_200_OK)
 
+    @action(detail=True, methods=["post"])
+    def enable(self, request, pk=None):
+        medicine = get_object_or_404(Medicine, pk=pk)
+        medicine.is_active = True
+        medicine.save(update_fields=["is_active"])
+        return Response({"detail": "Medicine enabled."})
 
 class PrescriptionLineViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.GenericViewSet):
     """Issue Medicine screen: PENDING lines by default, plus the issue action."""

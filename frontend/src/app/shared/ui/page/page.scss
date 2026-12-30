@@ -3,6 +3,11 @@
   padding: var(--space-4);
 }
 
+:host {
+  max-width: 1400px;
+  margin-inline: auto;
+}
+
 header {
   display: flex;
   flex-wrap: wrap;

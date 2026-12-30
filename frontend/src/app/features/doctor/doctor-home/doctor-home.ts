@@ -22,8 +22,9 @@ export class DoctorHome {
     this.router.navigate(['/doctor/patient', a.patient, tab]);
   }
   columns: Column<Appointment>[] = [
+    { key: 'id', label: 'Appointment ID' },
     { key: 'appointment_time', label: 'Time' },
-    { key: 'patient', label: 'Patient ID' },
+    { key: 'patient_name', label: 'Patient' },
     { key: 'reason', label: 'Reason' },
   ];
   rows = signal<Appointment[]>([]);

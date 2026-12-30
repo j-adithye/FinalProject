@@ -8,8 +8,14 @@ import { Modal } from '../../shared/ui/modal/modal';
 import { Page } from '../../shared/ui/page/page';
 import { Column, Table } from '../../shared/ui/table/table';
 import { Line, Medicine, NewMedicine, PharmacistService } from './pharmacist.service';
+import { ActivatedRoute } from '@angular/router';
 
-const emptyForm = (): NewMedicine => ({ name: '', generic_name: '', company_name: '', unit_price: '' });
+const emptyForm = (): NewMedicine => ({
+  name: '',
+  generic_name: '',
+  company_name: '',
+  unit_price: '',
+});
 
 @Component({
   selector: 'app-pharmacist',
@@ -20,7 +26,7 @@ const emptyForm = (): NewMedicine => ({ name: '', generic_name: '', company_name
 export class Pharmacist {
   private api = inject(PharmacistService);
 
-  tab = signal<'issue' | 'medicines'>('issue');
+  tab = signal<'issue' | 'medicines'>(inject(ActivatedRoute).snapshot.data['tab'] ?? 'issue');
   status = signal('PENDING');
   lines = signal<Line[]>([]);
   medicines = signal<Medicine[]>([]);
@@ -69,16 +75,29 @@ export class Pharmacist {
     this.request?.unsubscribe();
     this.loading.set(true);
     this.error.set('');
-    const done = { error: (e: HttpErrorResponse) => { this.loading.set(false); this.error.set(this.text(e)); } };
+    const done = {
+      error: (e: HttpErrorResponse) => {
+        this.loading.set(false);
+        this.error.set(this.text(e));
+      },
+    };
     if (this.tab() === 'issue') {
       this.lines.set([]);
       this.request = this.api.lines(this.status()).subscribe({
-        ...done, next: (rows) => { this.lines.set(rows); this.loading.set(false); },
+        ...done,
+        next: (rows) => {
+          this.lines.set(rows);
+          this.loading.set(false);
+        },
       });
     } else {
       this.medicines.set([]);
       this.request = this.api.medicines(this.search().trim(), this.inactive()).subscribe({
-        ...done, next: (rows) => { this.medicines.set(rows); this.loading.set(false); },
+        ...done,
+        next: (rows) => {
+          this.medicines.set(rows);
+          this.loading.set(false);
+        },
       });
     }
   }
@@ -108,24 +127,36 @@ export class Pharmacist {
   }
 
   issue(line: Line) {
-    this.run(this.api.issue(line.id), () => `Issued ${line.medicine_name} to ${line.patient_name}.`);
+    this.run(
+      this.api.issue(line.id),
+      () => `Issued ${line.medicine_name} to ${line.patient_name}.`,
+    );
   }
 
   add() {
     const form = this.form();
-    if (Object.values(form).some((v) => !String(v).trim())) return this.formError.set('Fill in every field.');
+    if (Object.values(form).some((v) => !String(v).trim()))
+      return this.formError.set('Fill in every field.');
     this.run(this.api.add(form), (m) => `Added ${m.name}.`);
   }
 
   addStock() {
     const quantity = Number(this.quantity());
-    if (!Number.isInteger(quantity) || quantity < 1) return this.formError.set('Enter a whole number above 0.');
-    this.run(this.api.addStock(this.selected()!.id, quantity), (m) => `${m.name} now has ${m.stock_left} in stock.`);
+    if (!Number.isInteger(quantity) || quantity < 1)
+      return this.formError.set('Enter a whole number above 0.');
+    this.run(
+      this.api.addStock(this.selected()!.id, quantity),
+      (m) => `${m.name} now has ${m.stock_left} in stock.`,
+    );
   }
 
   disable() {
     const medicine = this.selected()!;
     this.run(this.api.disable(medicine.id), () => `Disabled ${medicine.name}.`);
+  }
+
+  enable(medicine: Medicine) {
+    this.run(this.api.enable(medicine.id), () => `Enabled ${medicine.name}.`);
   }
 
   private run<T>(request: Observable<T>, success: (value: T) => string) {
@@ -151,6 +182,10 @@ export class Pharmacist {
     if (e.status === 0) return 'Cannot reach the server.';
     if (e.status >= 500) return 'Server error. Try again.';
     const body = e.error?.detail ?? e.error;
-    return typeof body === 'string' ? body : Object.values(body ?? {}).flat().join(' ');
+    return typeof body === 'string'
+      ? body
+      : Object.values(body ?? {})
+          .flat()
+          .join(' ');
   }
 }

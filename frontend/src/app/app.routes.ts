@@ -67,7 +67,20 @@ export const routes: Routes = [
         path: 'pharmacist',
         canActivate: [authGuard],
         data: { role: 'Pharmacist' },
-        loadComponent: () => import('./features/pharmacist/pharmacist').then((m) => m.Pharmacist),
+        children: [
+          {
+            path: '',
+            data: { tab: 'issue' },
+            loadComponent: () =>
+              import('./features/pharmacist/pharmacist').then((m) => m.Pharmacist),
+          },
+          {
+            path: 'medicines',
+            data: { tab: 'medicines' },
+            loadComponent: () =>
+              import('./features/pharmacist/pharmacist').then((m) => m.Pharmacist),
+          },
+        ],
       },
       {
         path: 'receptionist',

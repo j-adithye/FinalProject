@@ -1,6 +1,7 @@
-<nav>
-  <strong style="font-size: 24px">Clinic Management System</strong>
-  <div>
+<header>
+  <strong class="brand"><span class="logo">+</span> Care Desk</strong>
+
+  <nav>
     @for (link of links[auth.user()?.role ?? '']; track link.path) {
       <a
         [routerLink]="link.path"
@@ -10,11 +11,16 @@
         {{ link.label }}
       </a>
     }
+  </nav>
+
+  <div class="user">
+    <span class="avatar">{{ auth.user()?.username?.charAt(0)?.toUpperCase() }}</span>
+    <span class="who">
+      <b>{{ auth.user()?.username }}</b>
+      <small>{{ auth.user()?.role }}</small>
+    </span>
+    <app-button class="logout" variant="secondary" (click)="logout()">Log out</app-button>
   </div>
-  <div>
-    <span>{{ auth.user()?.username }} ({{ auth.user()?.role }})</span>
-    <app-button variant="secondary" (click)="logout()">Log out</app-button>
-  </div>
-</nav>
+</header>
 
 <router-outlet />

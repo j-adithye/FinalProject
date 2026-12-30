@@ -8,6 +8,7 @@ import { Input } from '../../../shared/ui/input/input';
 import { Page } from '../../../shared/ui/page/page';
 import { Column, Table } from '../../../shared/ui/table/table';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { DoctorApi } from '../doctor-api';
 
 interface Note {
   appointment_date: string;
@@ -40,11 +41,14 @@ const day = (d: Date) => d.toLocaleDateString('en-CA'); // YYYY-MM-DD
   selector: 'app-patient-history',
   imports: [RouterLink, Button, Input, Page, Table, RouterLinkActive],
   templateUrl: './patient-history.html',
+  styleUrl: './patient-history.scss',
 })
 export class PatientHistory {
   private http = inject(HttpClient);
   private route = inject(ActivatedRoute);
   patientId = this.route.snapshot.paramMap.get('id')!;
+  private api = inject(DoctorApi);
+  patientName = signal('');
   private params = toSignal(this.route.paramMap);
   tab = computed(() => this.params()?.get('tab'));
   private url = `${API_URL}/doctor/patient/${this.patientId}`;
@@ -91,6 +95,12 @@ export class PatientHistory {
       next: (list) =>
         this.tests.set(list.map((t) => ({ ...t, created_at: t.created_at.slice(0, 10) }))),
       error: () => this.testsError.set('Could not load tests.'),
+    });
+    this.api.today().subscribe({
+      next: (list) =>
+        this.patientName.set(
+          list.find((a) => a.patient === Number(this.patientId))?.patient_name ?? '',
+        ),
     });
     this.loadMedicines();
   }

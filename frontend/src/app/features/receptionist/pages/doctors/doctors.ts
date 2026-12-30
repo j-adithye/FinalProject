@@ -19,7 +19,7 @@ import { DoctorService } from '../../services/doctor.service';
   // Tag used in other templates.
   selector: 'app-doctors',
   // Components the template needs.
-  imports: [Page, Button, Input, Card, Table],
+  imports: [Page, Card, Table],
   // HTML file.
   templateUrl: './doctors.html',
   // SCSS file.

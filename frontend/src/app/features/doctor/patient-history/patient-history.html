@@ -1,4 +1,4 @@
-<app-page [heading]="'Patient ' + patientId">
+<app-page [heading]="'Patient: ' + patientName() || 'Patient history'">
   <a actions routerLink="/doctor">Back</a>
 
   <nav>
