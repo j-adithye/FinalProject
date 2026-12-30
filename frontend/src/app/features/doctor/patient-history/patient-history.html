@@ -1,0 +1,26 @@
+<app-page [heading]="'Patient ' + patientId">
+  <a actions routerLink="/doctor">Back</a>
+
+  <nav>
+    <a [routerLink]="['/doctor/patient', patientId, 'log']" routerLinkActive="active">Log</a>
+    <a [routerLink]="['/doctor/patient', patientId, 'tests']" routerLinkActive="active">Tests</a>
+    <a [routerLink]="['/doctor/patient', patientId, 'medicines']" routerLinkActive="active"
+      >Medicines</a
+    >
+  </nav>
+
+  @switch (tab()) {
+    @case ('log') {
+      <app-table [columns]="noteColumns" [rows]="notes()" [error]="notesError()" />
+    }
+    @case ('tests') {
+      <app-table [columns]="testColumns" [rows]="tests()" [error]="testsError()" />
+    }
+    @case ('medicines') {
+      <app-input label="From" type="date" [(value)]="from" />
+      <app-input label="To" type="date" [(value)]="to" />
+      <app-button (click)="loadMedicines()">Show</app-button>
+      <app-table [columns]="medicineColumns" [rows]="medicines()" [error]="medicinesError()" />
+    }
+  }
+</app-page>

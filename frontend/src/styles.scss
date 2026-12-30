@@ -1,10 +1,21 @@
 @use './styles/tokens';
 
-*, *::before, *::after { box-sizing: border-box; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
-  background: var(--color-bg);
+  min-height: 100vh;
   color: var(--color-text);
   font: var(--font-size) / 1.5 var(--font-family);
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--color-bg) 85%, transparent),
+      color-mix(in srgb, var(--color-bg) 85%, transparent)
+    ),
+    url('/bg.jpg') center / cover fixed,
+    var(--color-bg);
 }

@@ -1,0 +1,21 @@
+<main>
+  <app-card>
+    <header>
+      <h1>Care Desk</h1>
+      <p>Sign in to your account</p>
+    </header>
+
+    <form (submit)="onSubmit($event)">
+      <app-input label="Username" [(value)]="username" />
+      <app-input label="Password" type="password" [(value)]="password" />
+
+      @if (error()) {
+        <p class="error" role="alert">{{ error() }}</p>
+      }
+
+      <app-button type="submit" [block]="true" [disabled]="loading()">
+        {{ loading() ? 'Signing in…' : 'Sign in' }}
+      </app-button>
+    </form>
+  </app-card>
+</main>

@@ -1,0 +1,14 @@
+<nav>
+  <strong style="font-size: 24px">Clinic Management System</strong>
+  <div>
+    @for (link of links[auth.user()?.role ?? '']; track link.path) {
+      <a [routerLink]="link.path" routerLinkActive="active">{{ link.label }}</a>
+    }
+  </div>
+  <div>
+    <span>{{ auth.user()?.username }} ({{ auth.user()?.role }})</span>
+    <app-button variant="secondary" (click)="logout()">Log out</app-button>
+  </div>
+</nav>
+
+<router-outlet />
