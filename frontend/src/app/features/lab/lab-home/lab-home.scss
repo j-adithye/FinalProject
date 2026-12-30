@@ -1,0 +1,111 @@
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.stat-value {
+  margin: var(--space-3) 0;
+  color: var(--color-primary);
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.result-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 600px;
+}
+
+.result-form label {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.result-form input,
+.result-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.result-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.issue-button,
+.result-button,
+.cancel-button {
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font: inherit;
+}
+
+.issue-button {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.result-button {
+  background: var(--color-success);
+  color: var(--color-on-primary);
+}
+
+.cancel-button {
+  background: var(--color-border);
+  color: var(--color-text);
+}
+
+.issue-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.form-actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.success-message {
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-success);
+}
+
+.error-message {
+  color: var(--color-danger);
+}
+
+@media (max-width: 900px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+}
