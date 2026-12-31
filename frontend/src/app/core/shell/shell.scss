@@ -74,3 +74,23 @@ a.active {
 .who small {
   opacity: 0.8;
 }
+
+@media (max-width: 700px) {
+  header {
+    padding: var(--space-2);
+  }
+
+  nav {
+    order: 3;
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  a {
+    white-space: nowrap;
+  }
+  .who {
+    display: none;
+  }
+}

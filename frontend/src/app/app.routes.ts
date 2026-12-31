@@ -119,6 +119,13 @@ export const routes: Routes = [
         data: { role: 'LabTechnician' },
         loadComponent: () => import('./features/lab/lab-home/lab-home').then((m) => m.LabHome),
       },
+      {
+        path: 'admin/logs',
+        canActivate: [authGuard],
+        data: { role: 'Admin' },
+        loadComponent: () =>
+          import('./features/admin/activity-log/activity-log').then((m) => m.ActivityLog),
+      },
     ],
   },
   {

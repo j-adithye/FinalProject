@@ -18,6 +18,7 @@ export class Shell {
       { path: '/admin/staff', label: 'Staff' },
       { path: '/admin/doctors', label: 'Doctors' },
       { path: '/admin/appointments', label: 'Appointments' },
+      { path: '/admin/logs', label: 'Activity log' },
     ],
     Doctor: [{ path: '/doctor', label: "Today's appointments" }],
     Pharmacist: [

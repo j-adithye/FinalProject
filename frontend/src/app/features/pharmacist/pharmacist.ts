@@ -65,12 +65,6 @@ export class Pharmacist {
     this.load();
   }
 
-  show(tab: 'issue' | 'medicines') {
-    this.tab.set(tab);
-    this.message.set('');
-    this.load();
-  }
-
   load() {
     this.request?.unsubscribe();
     this.loading.set(true);

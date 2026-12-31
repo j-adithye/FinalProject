@@ -1,0 +1,12 @@
+<app-page heading="Activity log">
+  <app-card>
+    <app-input label="Search" [(value)]="search" />
+    <app-table
+      [columns]="columns"
+      [rows]="rows()"
+      [loading]="loading()"
+      [error]="error()"
+      emptyText="No activity found."
+    />
+  </app-card>
+</app-page>

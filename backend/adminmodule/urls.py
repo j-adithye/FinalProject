@@ -1,6 +1,6 @@
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
-from .views import StaffViewset, DoctorViewset, AppointmentViewset
+from .views import StaffViewset, DoctorViewset, AppointmentViewset,ActivityLogView
 
 
 # Router for the admin API so the app can expose list/create/update endpoints
@@ -14,4 +14,5 @@ router.register('appointments', AppointmentViewset, basename='appointments')
 urlpatterns = [
     # Include all router-generated admin routes at the app root.
     path('', include(router.urls)),
+    path("logs/", ActivityLogView.as_view()),
 ]

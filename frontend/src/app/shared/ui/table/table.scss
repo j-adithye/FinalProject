@@ -48,3 +48,17 @@ td {
 tbody tr:hover {
   background: color-mix(in srgb, var(--color-primary) 6%, transparent);
 }
+
+@media (max-width: 700px) {
+  :host {
+    min-height: 0;
+  }
+  th,
+  td {
+    white-space: nowrap;
+  }
+  .pager {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
