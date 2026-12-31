@@ -2,7 +2,7 @@
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 
-from .views import LabRequestViewSet, LabResultViewSet
+from .views import LabRequestViewSet, LabResultViewSet, TestCatalogView
 
 # All lab endpoints are registered through a router to keep the URL design consistent.
 router = DefaultRouter()
@@ -23,4 +23,5 @@ router.register(
 
 urlpatterns = [
     path("", include(router.urls)),
+    path("tests/", TestCatalogView.as_view()),
 ]

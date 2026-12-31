@@ -31,7 +31,10 @@ export class Shell {
       { path: '/receptionist/doctors', label: 'Doctors' },
       { path: '/receptionist/bills', label: 'Bills' },
     ],
-    LabTechnician: [{ path: '/lab', label: 'Lab' }],
+    LabTechnician: [
+      { path: '/lab', label: 'Requests' },
+      { path: '/lab/tests', label: 'Tests' },
+    ],
   };
 
   logout() {

@@ -15,6 +15,11 @@ from .permission import IsLabTechnician
 from datetime import date
 from django.utils import timezone
 
+from decimal import Decimal
+from rest_framework import generics, serializers
+from adminmodule.models import Test
+from CareDeskProject.auth import Roles
+
 # Lab module views coordinate request listing and result submission for technicians.
 
 
@@ -141,3 +146,22 @@ class LabResultViewSet(viewsets.ModelViewSet):
         test_line = result.prescription_test
         test_line.status = "COMPLETED"
         test_line.save(update_fields=["status"])
+
+class TestSerializer(serializers.ModelSerializer):
+    unit_price = serializers.DecimalField(max_digits=8, decimal_places=2, min_value=Decimal("0.01"))
+
+    class Meta:
+        model = Test
+        fields = ["id", "test_name", "unit_price", "stock_left", "is_active"]
+        read_only_fields = ["id", "is_active"]
+
+    def validate_test_name(self, value):
+        if Test.objects.filter(test_name__iexact=value).exists():
+            raise serializers.ValidationError("This test already exists.")
+        return value
+
+
+class TestCatalogView(generics.ListCreateAPIView):
+    permission_classes = [Roles('LabTechnician')]
+    queryset = Test.objects.all().order_by("test_name")
+    serializer_class = TestSerializer

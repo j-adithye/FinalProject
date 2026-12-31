@@ -1,0 +1,25 @@
+<app-page heading="Lab tests">
+  <app-button actions (click)="open()">Add new test</app-button>
+
+  <app-card>
+    <app-table
+      [columns]="columns"
+      [rows]="tests()"
+      [loading]="loading()"
+      [error]="error()"
+      emptyText="No tests yet."
+    />
+  </app-card>
+
+  <app-modal heading="New test" [open]="showForm()" (closed)="showForm.set(false)">
+    <form (submit)="save($event)">
+      <app-input label="Test name" [(value)]="name" />
+      <app-input label="Price" type="number" [(value)]="price" />
+      <app-input label="Stock" type="number" [(value)]="stock" />
+      @if (formError()) {
+        <p role="alert">{{ formError() }}</p>
+      }
+      <app-button type="submit" [disabled]="saving()">Save</app-button>
+    </form>
+  </app-modal>
+</app-page>

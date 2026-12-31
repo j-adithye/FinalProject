@@ -117,7 +117,17 @@ export const routes: Routes = [
         path: 'lab',
         canActivate: [authGuard],
         data: { role: 'LabTechnician' },
-        loadComponent: () => import('./features/lab/lab-home/lab-home').then((m) => m.LabHome),
+        children: [
+          {
+            path: '',
+            loadComponent: () => import('./features/lab/lab-home/lab-home').then((m) => m.LabHome),
+          },
+          {
+            path: 'tests',
+            loadComponent: () =>
+              import('./features/lab/test-catalog/test-catalog').then((m) => m.TestCatalog),
+          },
+        ],
       },
       {
         path: 'admin/logs',
