@@ -16,6 +16,19 @@ class StaffSerializer(serializers.ModelSerializer):
         model = Staff
         exclude = ['groups', 'user_permissions']
 
+    def validate_username(self, value):
+        """Require 6 characters for new or changed usernames."""
+        unchanged = self.instance and value == self.instance.username
+        if not unchanged and len(value) < 6:
+            raise serializers.ValidationError("Username must be at least 6 characters.")
+        return value
+
+    def validate_password(self, value):
+        """Require a password of at least 6 characters."""
+        if len(value) < 6:
+            raise serializers.ValidationError("Password must be at least 6 characters.")
+        return value
+
     def validate_full_name(self, value):
         """Ensure names are long enough and contain only letters/spaces."""
         value = value.strip()

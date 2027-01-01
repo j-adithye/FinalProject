@@ -6,10 +6,11 @@ import { Page } from '../../../shared/ui/page/page';
 import { Column, Table } from '../../../shared/ui/table/table';
 import { LabRequest, LabResult } from '../lab.models';
 import { LabService } from '../lab.service';
+import { Modal } from '../../../shared/ui/modal/modal';
 
 @Component({
   selector: 'app-lab-home',
-  imports: [Button, Card, Input, Page, Table],
+  imports: [Button, Card, Input, Page, Table, Modal],
   templateUrl: './lab-home.html',
   styleUrl: './lab-home.scss',
 })

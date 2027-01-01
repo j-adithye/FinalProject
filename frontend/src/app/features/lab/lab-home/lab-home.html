@@ -49,33 +49,32 @@
       </app-table>
     </app-card>
 
-    @if (selectedRequestId() !== null) {
-      <app-card [heading]="editingId() === null ? 'Submit Lab Result' : 'Edit Lab Result'">
-        <form class="result-form" (submit)="$event.preventDefault(); submitResult()">
-          <app-input label="Result Value *" [(value)]="resultValue" />
-          <app-input label="Unit" [(value)]="unit" />
-          <app-input label="Reference Range" [(value)]="referenceRange" />
+    <app-modal
+      [heading]="editingId() === null ? 'Submit Lab Result' : 'Edit Lab Result'"
+      [open]="selectedRequestId() !== null"
+      (closed)="closeResultForm()"
+    >
+      <form class="result-form" (submit)="$event.preventDefault(); submitResult()">
+        <app-input label="Result Value *" [(value)]="resultValue" />
+        <app-input label="Unit" [(value)]="unit" />
+        <app-input label="Reference Range" [(value)]="referenceRange" />
 
-          <label for="remarks">Remarks</label>
-          <textarea
-            id="remarks"
-            [value]="remarks()"
-            (input)="remarks.set($any($event.target).value)"
-          ></textarea>
+        <label for="remarks">Remarks</label>
+        <textarea
+          id="remarks"
+          [value]="remarks()"
+          (input)="remarks.set($any($event.target).value)"
+        ></textarea>
 
-          @if (formError()) {
-            <p class="error-message" role="alert">{{ formError() }}</p>
-          }
+        @if (formError()) {
+          <p class="error-message" role="alert">{{ formError() }}</p>
+        }
 
-          <div class="form-actions">
-            <app-button type="submit" [disabled]="submittingResult()">
-              {{ submittingResult() ? 'Saving...' : 'Save Result' }}
-            </app-button>
-            <app-button variant="secondary" (click)="closeResultForm()">Cancel</app-button>
-          </div>
-        </form>
-      </app-card>
-    }
+        <app-button type="submit" [disabled]="submittingResult()">
+          {{ submittingResult() ? 'Saving...' : 'Save Result' }}
+        </app-button>
+      </form>
+    </app-modal>
 
     <app-card heading="Lab Results">
       <app-table
